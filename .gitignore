@@ -1,0 +1,6 @@
+Debug/
+Release/
+.settings/
+*.local
+*.bak
+*.dep
