@@ -52,6 +52,12 @@ TIM_HandleTypeDef htim4;
 UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
+#define DEBUG_MODE 1  // Đổi thành 0 nếu muốn tắt debug
+
+#if DEBUG_MODE
+volatile uint32_t debug_counter = 0;
+#endif
+
 PID_Controller motor_pid; // Khai báo đối tượng PID điều khiển motor
 
 // Khai báo các biến phục vụ việc đo lường và tính toán vận tốc động cơ
@@ -140,7 +146,10 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-
+#if DEBUG_MODE
+    debug_counter++;
+    HAL_Delay(100); // Thêm hàm delay này để biến tăng từ từ, dễ nhìn hơn trên Live Expressions
+    #endif
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
